@@ -1,0 +1,22 @@
+[tools]
+gitleaks = "latest"
+
+[tasks.backup]
+description = "Back up Assembla spaces (API data + SVN dumps)"
+run = "./backup-assembla.sh"
+
+[tasks.convert]
+description = "Convert the SVN dumps into Git repositories"
+run = "./convert-to-git.sh"
+
+[tasks.gitleaks]
+description = "Scan for leaked secrets"
+run = "gitleaks detect --source . --no-banner"
+
+[tasks.verify]
+description = "Syntax-check the scripts and scan for secrets"
+run = [
+  "bash -n backup-assembla.sh",
+  "bash -n convert-to-git.sh",
+  "gitleaks detect --source . --no-banner",
+]

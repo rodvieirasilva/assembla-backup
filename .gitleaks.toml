@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The example file only contains empty placeholders"
+paths = ['''\.env\.example$''']
